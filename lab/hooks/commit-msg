@@ -1,0 +1,8 @@
+#!/bin/sh
+# Same membrane for the commit message.
+root=$(git rev-parse --show-toplevel)
+list="$root/local/blocklist.txt"
+[ -f "$list" ] || exit 1
+if grep -q -E -f "$list" "$1" || grep -i -E -f "$list" "$1" | grep -q -v -i -E '\bns\b'; then
+  echo "commit-msg: message contains a blocked name" >&2; exit 1
+fi

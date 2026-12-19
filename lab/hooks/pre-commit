@@ -1,0 +1,13 @@
+#!/bin/sh
+# Membrane: confidential names never enter a commit. The list is one extended regex per line
+# in git-ignored local/blocklist.txt (the list itself must not be published).
+root=$(git rev-parse --show-toplevel)
+list="$root/local/blocklist.txt"
+[ -f "$list" ] || { echo "pre-commit: local/blocklist.txt missing; refusing to commit unchecked" >&2; exit 1; }
+hits=$(git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' | grep -n -E -f "$list")
+ci=$(git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' | grep -n -i -E -f "$list" | grep -v -E '\bns\b' )
+if [ -n "$hits$ci" ]; then
+  echo "pre-commit: staged changes contain a blocked name:" >&2
+  printf '%s\n%s\n' "$hits" "$ci" | sort -u | cut -c1-120 >&2
+  exit 1
+fi

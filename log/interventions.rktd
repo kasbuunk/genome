@@ -24,3 +24,8 @@
  (correction "commit and push, create AGENTS.md, create public repo github.com/kasbuunk/genome")
  (signal-available no) (class setpoint) (scope epigenetic)
  (note "grants standing push approval for this repo; cell redacted client names from the public seed copy on its own judgment"))
+((id 5) (date "2026-12-19") (organism "lab")
+ (doing "public repo just pushed; seed copy had been redacted on the cell's own judgment")
+ (correction "nothing about the owner's work may leak into the repository")
+ (signal-available yes) (class membrane) (scope epigenetic)
+ (note "seed already said host names stay in the host project. History checked clean. Expressed as tooling: pre-commit and commit-msg hooks read a git-ignored blocklist. Candidate for the genome: confidentiality is a canalized trait and needs a check, not a sentence."))
