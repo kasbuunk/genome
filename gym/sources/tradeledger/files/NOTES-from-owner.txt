@@ -1,0 +1,13 @@
+tradeledger - what it is
+------------------------
+Order entry + invoicing ledger for the shop. Henk built it in Access in 2009; the tables moved to a
+server backend in 2015 (legacy.db here is a copy of that backend). The forms and queries sit in the
+front-end file, exported as text in forms/, queries/, macros/.
+
+Who uses it: Monique (orders, payments, customers), the warehouse (they only look at HOLD and OPEN),
+me (month end). Kees our accountant gets a file every night; a sample of last week's is in export/.
+
+Henk has left. Monique knows how it behaves day to day. If something looks odd it has probably been
+that way for a reason, but I could not tell you which.
+
+Frontend lives on the old laptop in the back office.

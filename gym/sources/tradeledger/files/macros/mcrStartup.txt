@@ -1,0 +1,3 @@
+Macro: AutoExec
+  1. OpenForm frmOrder
+  2. RunCode  CompactIfNeeded()

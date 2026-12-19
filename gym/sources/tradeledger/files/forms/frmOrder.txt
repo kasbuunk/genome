@@ -1,0 +1,17 @@
+Version =20
+Begin Form
+    Caption ="Order"
+    RecordSource ="Orders"
+    OnCurrent ="[Event Procedure]"
+    BeforeUpdate ="[Event Procedure]"
+    Begin
+        Begin ComboBox  Name ="cboCust"     ControlSource ="CustID"    RowSource ="qryCustomersList"
+        Begin TextBox   Name ="txtDate"     ControlSource ="OrderDate" Format ="Short Date"
+        Begin TextBox   Name ="txtRef"      ControlSource ="Ref"
+        Begin TextBox   Name ="txtStatus"   ControlSource ="Status"    Locked =True
+        Begin TextBox   Name ="txtTotal"    ControlSource ="Total"     Format ="€ #.##0,00;-€ #.##0,00" Locked =False
+        Begin Subform   Name ="subLines"    SourceObject ="Form.frmOrderLines"
+        Begin CommandButton Name ="cmdCancel" Caption ="Cancel order" OnClick ="[Event Procedure]"
+        Begin CommandButton Name ="cmdFind"   Caption ="Find..."      OnClick ="[Event Procedure]"
+    End
+End

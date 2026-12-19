@@ -1,0 +1,8 @@
+Macro: mcrNightlyExport      (scheduled 23:55 by the task scheduler on the laptop)
+  1. SetValue    pDate = Date()
+  2. TransferText  Action: Export Delimited
+                   Specification: LedgerExport
+                   Table: qryNightlyExport
+                   File: \\office\accounting\in\ledger_<yyyymmdd>.csv
+  ' Always write the file, also on quiet days. Kees' import job complains when the file is missing.
+  ' The spec LedgerExport lives inside the front-end file; the sample in export/ shows its output.

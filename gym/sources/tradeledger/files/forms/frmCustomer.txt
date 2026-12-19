@@ -1,0 +1,13 @@
+Version =20
+Begin Form
+    Caption ="Customers"
+    RecordSource ="qryCustomersList"
+    Begin
+        Begin TextBox  Name ="txtName"    ControlSource ="Name"
+        Begin TextBox  Name ="txtCountry" ControlSource ="Country"
+        Begin TextBox  Name ="txtLimit"   ControlSource ="CreditLimit" Format ="€ #.##0,00"
+        Begin CheckBox Name ="chkActive"  ControlSource ="Active"
+        Begin TextBox  Name ="txtNotes"   ControlSource ="Notes"
+        Begin TextBox  Name ="txtBalance" ControlSource ="=CustBalance([CustID])" Format ="€ #.##0,00;-€ #.##0,00"
+    End
+End
