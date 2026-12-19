@@ -1,0 +1,6 @@
+local/
+compiled/
+*.zo
+*.dep
+runs/
+.DS_Store
