@@ -4,3 +4,4 @@ compiled/
 *.dep
 runs/
 .DS_Store
+gym/hidden/
